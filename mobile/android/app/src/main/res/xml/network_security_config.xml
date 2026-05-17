@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Network Security Config for Spamify AI.
+
+  Production pinning:
+    Replace the <pin> SHA-256 digests with the actual certificate pins
+    from your backend domain. Generate with:
+      openssl s_client -connect api.spamify.ai:443 | openssl x509 -pubkey -noout |
+      openssl rsa -pubin -outform der | openssl dgst -sha256 -binary | base64
+
+  Cleartext blocked globally (android:usesCleartextTraffic="false" in manifest).
+  Localhost cleartext allowed only for dev emulator (10.0.2.2).
+-->
+<network-security-config>
+
+  <!-- ── Local development (emulator ↔ host) ──────────────────────── -->
+  <domain-config cleartextTrafficPermitted="true">
+    <domain includeSubdomains="false">10.0.2.2</domain>
+    <domain includeSubdomains="false">localhost</domain>
+    <domain includeSubdomains="false">127.0.0.1</domain>
+  </domain-config>
+
+  <!-- ── Production API (certificate pinning) ─────────────────────── -->
+  <domain-config cleartextTrafficPermitted="false">
+    <domain includeSubdomains="true">api.spamify.ai</domain>
+    <pin-set expiration="2026-12-31">
+      <!-- Primary pin: replace with real SHA-256 SPKI digest -->
+      <pin digest="SHA-256">AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</pin>
+      <!-- Backup pin: keep a second pin from a different cert/CA -->
+      <pin digest="SHA-256">BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB=</pin>
+    </pin-set>
+    <trustkit-config enforcePinning="true" />
+  </domain-config>
+
+  <!-- ── Google Play Integrity + Firebase (system trust store) ─────── -->
+  <domain-config cleartextTrafficPermitted="false">
+    <domain includeSubdomains="true">play.googleapis.com</domain>
+    <domain includeSubdomains="true">firebaseinstallations.googleapis.com</domain>
+    <domain includeSubdomains="true">fcm.googleapis.com</domain>
+    <trust-anchors>
+      <certificates src="system" />
+    </trust-anchors>
+  </domain-config>
+
+  <!-- ── Default: system trust store, no cleartext ────────────────── -->
+  <base-config cleartextTrafficPermitted="false">
+    <trust-anchors>
+      <certificates src="system" />
+    </trust-anchors>
+  </base-config>
+
+</network-security-config>

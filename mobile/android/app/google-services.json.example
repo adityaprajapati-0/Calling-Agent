@@ -1,0 +1,32 @@
+{
+  "_comment": "Replace this file with your real google-services.json from Firebase Console.",
+  "_instructions": [
+    "1. Go to https://console.firebase.google.com",
+    "2. Create project 'SpamifyAI'",
+    "3. Add Android app with package name: com.spamifyai",
+    "4. Download google-services.json",
+    "5. Place it at: mobile/android/app/google-services.json",
+    "6. Do NOT commit the real file — it is gitignored"
+  ],
+  "project_info": {
+    "project_number": "000000000000",
+    "project_id": "spamifyai-example",
+    "storage_bucket": "spamifyai-example.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:000000000000:android:0000000000000000",
+        "android_client_info": {
+          "package_name": "com.spamifyai"
+        }
+      },
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

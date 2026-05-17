@@ -1,0 +1,94 @@
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+venv/
+.venv/
+dist/
+*.egg-info/
+.pytest_cache/
+
+# React Native
+mobile/android/.gradle/
+mobile/android/app/build/
+mobile/android/local.properties
+mobile/android/.idea/
+mobile/ios/Pods/
+mobile/ios/build/
+mobile/.expo/
+mobile/node_modules/
+
+# Build artifacts
+build/
+dist/
+*.apk
+*.aab
+*.ipa
+
+# Logs
+logs/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Docker
+.docker/
+
+# Models (large binary files — store in R2)
+*.tflite
+*.bin
+*.onnx
+vosk-model*/
+
+# Backups
+*.sql.gz
+*.gpg
+
+# Keys / certs
+*.pem
+*.key
+*.crt
+
+# Android secrets
+google-services.json
+*.keystore
+*.jks
+mobile/android/local.properties
+mobile/android/app/google-services.json
+
+# Coverage
+coverage/
+.nyc_output/
+
+# Ollama local model cache (persisted via Docker volume, not repo)
+.ollama/
+
+# AI worker env
+ai-worker/.env
+
+# Backend env
+backend/.env
+
+# Test artifacts
+*.snap
+junit.xml

@@ -1,0 +1,26 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: 'spamify-backend'
+    static_configs:
+      - targets: ['backend:3000']
+    metrics_path: /metrics
+
+  - job_name: 'spamify-ai-worker'
+    static_configs:
+      - targets: ['ai-worker:8000']
+    metrics_path: /metrics
+
+  - job_name: 'postgres'
+    static_configs:
+      - targets: ['postgres:5432']
+
+  - job_name: 'redis'
+    static_configs:
+      - targets: ['redis:6379']
+
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']

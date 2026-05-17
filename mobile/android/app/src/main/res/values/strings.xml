@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">Spamify AI</string>
+    <string name="tts_greeting_en_professional">Hello, please state the purpose of your call.</string>
+    <string name="tts_greeting_en_friendly">Hi there! Please go ahead and tell me why you\'re calling.</string>
+    <string name="tts_greeting_hi_professional">Namaste, kripya bataye aap kis kaam se call kar rahe hain.</string>
+    <string name="tts_greeting_hi_friendly">Namaste! Aap humse kaise madad chahte hain?</string>
+    <string name="notif_channel_calls">Screened Calls</string>
+    <string name="notif_channel_alerts">Alerts</string>
+    <string name="screening_active">AI protection active</string>
+    <string name="trial_exhausted_title">Free screenings used up</string>
+    <string name="trial_exhausted_body">Upgrade to continue AI protection.</string>
+</resources>
