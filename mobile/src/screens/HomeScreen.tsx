@@ -17,11 +17,16 @@ import { CallCard } from '../components/CallCard';
 import { Colors } from '../theme/colors';
 import { useDeviceFingerprint } from '../hooks/useDeviceFingerprint';
 import { useNavigation } from '@react-navigation/native';
+import type { CompositeNavigationProp } from '@react-navigation/native';
+import type { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import type { RootStackParamList } from '../navigation/AppNavigator';
+import type { RootStackParamList, TabParamList } from '../navigation/AppNavigator';
 import { AppIcon } from '../components/AppIcon';
 
-type NavProp = NativeStackNavigationProp<RootStackParamList>;
+type NavProp = CompositeNavigationProp<
+  BottomTabNavigationProp<TabParamList, 'Home'>,
+  NativeStackNavigationProp<RootStackParamList>
+>;
 
 export const HomeScreen: React.FC = () => {
   const { user, callHistory, aiProtectionEnabled, setCallHistory, setUser, setAiProtection } =

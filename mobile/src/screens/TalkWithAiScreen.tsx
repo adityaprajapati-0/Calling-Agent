@@ -184,6 +184,19 @@ export const TalkWithAiScreen: React.FC = () => {
     return () => { isMounted.current = false; offOpen(); offClose(); offMsg(); aiChatSocket.disconnect(); };
   }, []);
 
+  // ── Start STT ─────────────────────────────────────────────────────────────
+  const startListening = useCallback(async () => {
+    if (!isMounted.current) return;
+    setPartial('');
+    setPhaseSync('listening');
+    try {
+      await AndroidSTTModule.startListening();
+    } catch (e) {
+      console.warn('[STT] startListening error:', e);
+      if (isMounted.current) setPhaseSync('idle');
+    }
+  }, []);
+
   // ── Speak AI reply, then auto-resume listening ────────────────────────────
   const speakAndThenListen = useCallback(async (text: string) => {
     if (!isMounted.current) return;
@@ -217,19 +230,6 @@ export const TalkWithAiScreen: React.FC = () => {
       }
     }
   }, [startListening]);
-
-  // ── Start STT ─────────────────────────────────────────────────────────────
-  const startListening = useCallback(async () => {
-    if (!isMounted.current) return;
-    setPartial('');
-    setPhaseSync('listening');
-    try {
-      await AndroidSTTModule.startListening();
-    } catch (e) {
-      console.warn('[STT] startListening error:', e);
-      if (isMounted.current) setPhaseSync('idle');
-    }
-  }, []);
 
   // ── Stop everything ───────────────────────────────────────────────────────
   const stopAll = useCallback(() => {
