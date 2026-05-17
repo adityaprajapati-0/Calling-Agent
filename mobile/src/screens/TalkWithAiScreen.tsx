@@ -155,6 +155,7 @@ export const TalkWithAiScreen: React.FC = () => {
   const interruptRef = useRef(false);
   const isTextModeRef = useRef(false);
   const silenceTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const consecutiveErrorsRef = useRef(0);
 
   const setIsTextModeSync = (val: boolean) => {
     isTextModeRef.current = val;
@@ -234,6 +235,7 @@ export const TalkWithAiScreen: React.FC = () => {
   // ── Stop everything ───────────────────────────────────────────────────────
   const stopAll = useCallback(() => {
     interruptRef.current = true;
+    consecutiveErrorsRef.current = 0;
     if (silenceTimerRef.current) {
       clearTimeout(silenceTimerRef.current);
       silenceTimerRef.current = null;
@@ -299,6 +301,10 @@ export const TalkWithAiScreen: React.FC = () => {
         const text = e.text || '';
         setPartial(text);
 
+        if (text.trim().length > 0) {
+          consecutiveErrorsRef.current = 0;
+        }
+
         // 1. Instantly interrupt if the AI is speaking and user starts talking
         if (phaseRef.current === 'speaking' && text.trim().length > 0) {
            onInterrupt();
@@ -329,6 +335,7 @@ export const TalkWithAiScreen: React.FC = () => {
           }
           return;
         }
+        consecutiveErrorsRef.current = 0;
         setTurns((p) => [...p, { role: 'user', text }]);
         setPhaseSync('thinking');
         if (aiChatSocket.isOpen) {
@@ -347,6 +354,11 @@ export const TalkWithAiScreen: React.FC = () => {
           silenceTimerRef.current = null;
         }
         if (!isMounted.current) return;
+
+        consecutiveErrorsRef.current += 1;
+        if (consecutiveErrorsRef.current >= 3) {
+          ToastAndroid.show('Mic not receiving input. Try Text Mode (keyboard icon in top-right)!', ToastAndroid.LONG);
+        }
         
         // Auto-retry capturing speech if in the listening phase (keeps mic open, resilient to transient errors)
         if (phaseRef.current === 'listening') {
@@ -396,6 +408,7 @@ export const TalkWithAiScreen: React.FC = () => {
       }
     }
 
+    consecutiveErrorsRef.current = 0;
     setStartedSync(true);
     // Greet the user first, then listen
     const greeting = "Hi! I'm your Spamify AI assistant. Tell me about a suspicious call and I'll help you.";
